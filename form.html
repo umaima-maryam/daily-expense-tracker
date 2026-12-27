@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Expense Tracker | Professional</title>
+    <link rel="stylesheet" href="style.css">
+    
+    
+</head>
+<body>
+   
+
+<div class="dashboard-container">
+    <header class="main-header">
+        <h1>Daily Expense Tracker</h1>
+        
+    </header>
+
+    
+
+    <section class="search-card">
+        <form action="view_page.php" method="get" class="search-group">
+            <input type="text" name="search_query" placeholder="Search by Category...">
+            <input type="date" name="search_date">
+            <button type="submit" class="btn-secondary">Search & View All</button>
+        </form>
+    </section>
+
+    <form action="action.php" method="post" class="expense-form">
+        <div class="form-card">
+            <h3 class="section-title">Expense Details</h3>
+            <div class="grid-layout">
+                <div class="input-box">
+                    <label>Expense Date</label>
+                    <input type="date" name="expense_date" required>
+                </div>
+                <div class="input-box">
+                    <label>Category</label>
+                    <input type="text" name="category" placeholder="e.g. Travel" required>
+                </div>
+                <div class="input-box">
+                    <label>Sub-Category</label>
+                    <input type="text" name="sub_category" placeholder="e.g. Fuel">
+                </div>
+                <div class="input-box">
+                    <label>Amount (PKR)</label>
+                    <input type="number" step="0.01" min="0" max="1000000000" name="amount" required>
+                </div>
+                <div class="input-box">
+                    <label>Payment Method</label>
+                    <select name="payment_method">
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Credit Card">Credit Card</option>
+                    </select>
+                </div>
+                <div class="input-box">
+                    <label>Paid To</label>
+                    <input type="text" name="paid_to">
+                </div>
+            </div>
+
+            <h3 class="section-title mt-20">Billing & Compliance</h3>
+            <div class="grid-layout">
+                <div class="input-box">
+                    <label>Bill Number</label>
+                    <input type="text" name="bill_no">
+                </div>
+                <div class="input-box">
+                    <label>GST Number</label>
+                    <input type="text" name="gst_no">
+                </div>
+                <div class="input-box">
+                    <label>Tax Amount</label>
+                    <input type="number" step="0.01" name="tax_amount">
+                </div>
+                <div class="input-box">
+                    <label>Project Name</label>
+                    <input type="text" name="project_name">
+                </div>
+            </div>
+
+            <h3 class="section-title mt-20">Settings & Tracking</h3>
+            <div class="grid-layout">
+                <div class="input-box">
+                    <label>Recurring?</label>
+                    <select name="recurring">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+                <div class="input-box">
+                    <label>Recurrence Period</label>
+                    <input type="text" name="recurrence_period" placeholder="e.g. Monthly">
+                </div>
+                <div class="input-box">
+                    <label>Approval Status</label>
+                    <select name="approval_status">
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                    </select>
+                </div>
+                <div class="input-box">
+                    <label>Approved By</label>
+                    <input type="text" name="approved_by">
+                </div>
+                <div class="input-box">
+                    <label>Entry By (Author)</label>
+                    <input type="text" name="entry_by" required>
+                </div>
+                <div class="input-box">
+                    <label>Tags</label>
+                    <input type="text" name="tags" placeholder="urgent, office, etc">
+                </div>
+            </div>
+
+            <div class="input-box full-width mt-20">
+                <label>Description</label>
+                <textarea name="description" rows="3"></textarea>
+            </div>
+            <br>
+            
+            <div class="input-box full-width">
+                <label>Receipt URL / Path</label>
+                <input type="text" name="receipt_path" placeholder="uploads/receipt123.jpg">
+            </div>
+
+            <div class="button-group">
+                <button type="submit" name="save_btn" class="btn-primary">Save Expense Record</button>
+                <button type="reset" class="btn-outline">Clear Fields</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
